@@ -39,7 +39,8 @@ inline std::string bool_str(bool v) { return std::format("{}", v ? "true" : "fal
 
 Task<void> app() {
     // 1. Heterogeneous: a tuple of results; Task<void> children yield std::monostate.
-    auto [n, s, unit] = co_await when_all(number(1, 120ms), text("two", 60ms), nothing(30ms));
+    auto tuple_results = co_await when_all(number(1, 120ms), text("two", 60ms), nothing(30ms));
+    auto& [n, s, unit] = tuple_results;
     std::print("tuple: {}, {}, monostate? {}\n", n, s, bool_str(std::is_same_v<decltype(unit), std::monostate>));
 
     // 2. Only Task<void> children: the result is a Task<void>.
