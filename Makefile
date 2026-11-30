@@ -1,14 +1,14 @@
 VERSION ?= 0.0.1
-PRESET  ?= gcc-15-debug
+PRESET  ?= gcc15-debug
 
 # ── Format & Lint ──
-CLANG_FORMAT ?= clang-format-18
+CLANG_FORMAT ?= clang-format-22
 LINT_PRESET  ?= clang22-libcxx-debug
-CLANG_TIDY   ?= clang-tidy-18
+CLANG_TIDY   ?= clang-tidy-22
 CLANG_TIDY_WARNINGS_AS_ERRORS ?= --warnings-as-errors='*'
 
 # ── Coverage ──
-COVERAGE_PRESET ?= gcc-15-coverage
+COVERAGE_PRESET ?= gcc15-coverage
 COVERAGE_XML    ?= coverage.xml
 COVERAGE_HTML   ?= htmlcov
 GCOVR_FILTERS   ?= lib/plugin/src lib/plugin/tests lib/platform/src lib/platform/tests app/src
@@ -16,8 +16,8 @@ GCOVR_EXCLUDES  ?= _deps
 GCOVR_OPTS      ?= --gcov-ignore-errors=no_working_dir_found --exclude-unreachable-branches --exclude-throw-branches --print-summary
 
 # ── Sanitizers ──
-ASAN_PRESET ?= gcc-15-asan
-TSAN_PRESET ?= gcc-15-tsan
+ASAN_PRESET ?= gcc15-asan
+TSAN_PRESET ?= gcc15-tsan
 TSAN_SETARCH ?= setarch $$(uname -m) -R
 
 # ── File discovery ──
@@ -55,14 +55,14 @@ help:
 	@echo "  make clean          Remove build/ and dist/ directories"
 	@echo ""
 	@echo "Presets:"
-	@echo "  gcc-15-debug | gcc-15-coverage | gcc-15-release | gcc-15-asan | gcc-15-tsan"
+	@echo "  gcc15-debug | gcc15-coverage | gcc15-release | gcc15-asan | gcc15-tsan"
 	@echo "  clang22-libcxx-debug | clang22-libcxx-release"
 	@echo "  clang22-libstdcxx-debug | clang22-libstdcxx-release"
 	@echo "  msvc-debug | msvc-release"
 	@echo ""
 	@echo "Examples:"
-	@echo "  make build PRESET=gcc-15-debug"
-	@echo "  make test  PRESET=gcc-15-debug"
+	@echo "  make build PRESET=gcc15-debug"
+	@echo "  make test  PRESET=gcc15-debug"
 
 format:
 	@if [ -n "$(CPP_FILES)" ]; then \

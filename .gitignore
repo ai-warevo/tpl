@@ -1,4 +1,5 @@
 # Build directories
+dist/
 build/
 out/
 cmake-build-*/
@@ -11,6 +12,9 @@ install_manifest.txt
 compile_commands.json
 CTestTestfile.cmake
 _deps/
+coverage.xml
+htmlcov/
+lint_output.txt
 
 # Visual Studio / MSVC
 .vs/
