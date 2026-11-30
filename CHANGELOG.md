@@ -172,7 +172,7 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 - add MSVC support to CI/CD workflows
 - run all jobs inside ghcr.io/ai-warevo/ci-cpp23 container
 - align tpl workflows with tobus pattern, fix ASAN_OPTIONS
-- add setup-toolchain (clang18-libcxx, gcc15, msvc) to CI matrix
+- add setup-toolchain (clang18-libcxx, gcc-15, msvc) to CI matrix
 
 ## [3.1.1] - 2026-11-18
 

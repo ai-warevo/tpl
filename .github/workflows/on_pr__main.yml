@@ -41,7 +41,7 @@ jobs:
       min_coverage: 42
       deploy_pages: false
       deploy_badge: false
-      coverage_cmd: 'make coverage PRESET=gcc15-coverage'
+      coverage_cmd: 'make coverage'
       coverage_artifacts_path: |
         coverage.xml
         htmlcov/

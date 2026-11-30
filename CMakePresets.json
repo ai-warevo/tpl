@@ -32,7 +32,7 @@
       }
     },
     {
-      "name": "gcc15-base",
+      "name": "gcc-15-base",
       "hidden": true,
       "inherits": "base",
       "cacheVariables": {
@@ -40,31 +40,31 @@
       }
     },
     {
-      "name": "gcc15-debug",
-      "inherits": ["gcc15-base", "debug-type"]
+      "name": "gcc-15-debug",
+      "inherits": ["gcc-15-base", "debug-type"]
     },
     {
-      "name": "gcc15-release",
-      "inherits": ["gcc15-base", "release-type"]
+      "name": "gcc-15-release",
+      "inherits": ["gcc-15-base", "release-type"]
     },
     {
-      "name": "gcc15-coverage",
-      "inherits": "gcc15-debug",
+      "name": "gcc-15-coverage",
+      "inherits": "gcc-15-debug",
       "cacheVariables": {
         "AW_ENABLE_COVERAGE": "ON",
         "COVERAGE_GCOV_EXECUTABLE": "gcov-15"
       }
     },
     {
-      "name": "gcc15-asan",
-      "inherits": "gcc15-debug",
+      "name": "gcc-15-asan",
+      "inherits": "gcc-15-debug",
       "cacheVariables": {
         "AW_SANITIZE": "address"
       }
     },
     {
-      "name": "gcc15-tsan",
-      "inherits": "gcc15-debug",
+      "name": "gcc-15-tsan",
+      "inherits": "gcc-15-debug",
       "cacheVariables": {
         "AW_SANITIZE": "thread"
       }
@@ -128,27 +128,27 @@
     {
       "name": "dev",
       "displayName": "Dev (Debug)",
-      "inherits": "gcc15-debug"
+      "inherits": "gcc-15-debug"
     },
     {
       "name": "debug",
       "displayName": "Debug (default)",
-      "inherits": "gcc15-debug"
+      "inherits": "gcc-15-debug"
     },
     {
       "name": "release",
       "displayName": "Release (default)",
-      "inherits": "gcc15-release"
+      "inherits": "gcc-15-release"
     },
     {
       "name": "debug-gcc",
       "displayName": "Debug - GCC",
-      "inherits": "gcc15-debug"
+      "inherits": "gcc-15-debug"
     },
     {
       "name": "release-gcc",
       "displayName": "Release - GCC",
-      "inherits": "gcc15-release"
+      "inherits": "gcc-15-release"
     },
     {
       "name": "debug-clang",
@@ -200,24 +200,24 @@
   ],
   "buildPresets": [
     {
-      "name": "gcc15-debug",
-      "configurePreset": "gcc15-debug"
+      "name": "gcc-15-debug",
+      "configurePreset": "gcc-15-debug"
     },
     {
-      "name": "gcc15-coverage",
-      "configurePreset": "gcc15-coverage"
+      "name": "gcc-15-coverage",
+      "configurePreset": "gcc-15-coverage"
     },
     {
-      "name": "gcc15-release",
-      "configurePreset": "gcc15-release"
+      "name": "gcc-15-release",
+      "configurePreset": "gcc-15-release"
     },
     {
-      "name": "gcc15-asan",
-      "configurePreset": "gcc15-asan"
+      "name": "gcc-15-asan",
+      "configurePreset": "gcc-15-asan"
     },
     {
-      "name": "gcc15-tsan",
-      "configurePreset": "gcc15-tsan"
+      "name": "gcc-15-tsan",
+      "configurePreset": "gcc-15-tsan"
     },
     {
       "name": "clang22-libcxx-debug",
@@ -307,33 +307,33 @@
   ],
   "testPresets": [
     {
-      "name": "gcc15-debug",
+      "name": "gcc-15-debug",
       "inherits": "test-base",
-      "configurePreset": "gcc15-debug"
+      "configurePreset": "gcc-15-debug"
     },
     {
-      "name": "gcc15-coverage",
+      "name": "gcc-15-coverage",
       "inherits": "test-base",
-      "configurePreset": "gcc15-coverage"
+      "configurePreset": "gcc-15-coverage"
     },
     {
-      "name": "gcc15-release",
+      "name": "gcc-15-release",
       "inherits": "test-base",
-      "configurePreset": "gcc15-release"
+      "configurePreset": "gcc-15-release"
     },
     {
-      "name": "gcc15-asan",
+      "name": "gcc-15-asan",
       "inherits": "test-base",
-      "configurePreset": "gcc15-asan",
+      "configurePreset": "gcc-15-asan",
       "environment": {
         "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
         "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
       }
     },
     {
-      "name": "gcc15-tsan",
+      "name": "gcc-15-tsan",
       "inherits": "test-base",
-      "configurePreset": "gcc15-tsan",
+      "configurePreset": "gcc-15-tsan",
       "environment": {
         "TSAN_OPTIONS": "halt_on_error=1"
       }
