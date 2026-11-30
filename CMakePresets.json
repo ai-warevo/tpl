@@ -1,476 +1,274 @@
 {
-  "version": 7,
-  "cmakeMinimumRequired": {
-    "major": 4,
-    "minor": 1,
-    "patch": 2
-  },
-  "configurePresets": [
-    {
-      "name": "base",
-      "hidden": true,
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/${presetName}",
-      "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "AW_TPL_BUILD_TESTS": "ON",
-        "AW_TPL_WARNINGS_AS_ERRORS": "ON"
-      }
-    },
-    {
-      "name": "debug-type",
-      "hidden": true,
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
-      }
-    },
-    {
-      "name": "release-type",
-      "hidden": true,
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
-      }
-    },
-    {
-      "name": "gcc-15-base",
-      "hidden": true,
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_CXX_COMPILER": "g++-15"
-      }
-    },
-    {
-      "name": "gcc-15-debug",
-      "inherits": ["gcc-15-base", "debug-type"]
-    },
-    {
-      "name": "gcc-15-release",
-      "inherits": ["gcc-15-base", "release-type"]
-    },
-    {
-      "name": "gcc-15-coverage",
-      "inherits": "gcc-15-debug",
-      "cacheVariables": {
-        "AW_ENABLE_COVERAGE": "ON",
-        "COVERAGE_GCOV_EXECUTABLE": "gcov-15"
-      }
-    },
-    {
-      "name": "gcc-15-asan",
-      "inherits": "gcc-15-debug",
-      "cacheVariables": {
-        "AW_SANITIZE": "address"
-      }
-    },
-    {
-      "name": "gcc-15-tsan",
-      "inherits": "gcc-15-debug",
-      "cacheVariables": {
-        "AW_SANITIZE": "thread"
-      }
-    },
-    {
-      "name": "clang22-libcxx-base",
-      "hidden": true,
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_CXX_COMPILER": "clang++-22",
-        "CMAKE_CXX_FLAGS": "-stdlib=libc++",
-        "CMAKE_EXE_LINKER_FLAGS": "-stdlib=libc++ -static-libstdc++ -lc++abi"
-      }
-    },
-    {
-      "name": "clang22-libcxx-debug",
-      "inherits": ["clang22-libcxx-base", "debug-type"]
-    },
-    {
-      "name": "clang22-libcxx-release",
-      "inherits": ["clang22-libcxx-base", "release-type"]
-    },
-    {
-      "name": "clang22-libstdcxx-base",
-      "hidden": true,
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_CXX_COMPILER": "clang++-22",
-        "CMAKE_CXX_FLAGS": "-stdlib=libstdc++"
-      }
-    },
-    {
-      "name": "clang22-libstdcxx-debug",
-      "inherits": ["clang22-libstdcxx-base", "debug-type"]
-    },
-    {
-      "name": "clang22-libstdcxx-release",
-      "inherits": ["clang22-libstdcxx-base", "release-type"]
-    },
-    {
-      "name": "msvc-base",
-      "hidden": true,
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_C_COMPILER": "cl",
-        "CMAKE_CXX_COMPILER": "cl"
-      }
-    },
-    {
-      "name": "msvc-debug",
-      "inherits": ["msvc-base", "debug-type"]
-    },
-    {
-      "name": "msvc-release",
-      "inherits": "msvc-base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release",
-        "AW_TPL_BUILD_TESTS": "OFF"
-      }
-    },
-    {
-      "name": "dev",
-      "displayName": "Dev (Debug)",
-      "inherits": "gcc-15-debug"
-    },
-    {
-      "name": "debug",
-      "displayName": "Debug (default)",
-      "inherits": "gcc-15-debug"
-    },
-    {
-      "name": "release",
-      "displayName": "Release (default)",
-      "inherits": "gcc-15-release"
-    },
-    {
-      "name": "debug-gcc",
-      "displayName": "Debug - GCC",
-      "inherits": "gcc-15-debug"
-    },
-    {
-      "name": "release-gcc",
-      "displayName": "Release - GCC",
-      "inherits": "gcc-15-release"
-    },
-    {
-      "name": "debug-clang",
-      "displayName": "Debug - Clang",
-      "inherits": "clang22-libstdcxx-debug"
-    },
-    {
-      "name": "release-clang",
-      "displayName": "Release - Clang",
-      "inherits": "clang22-libstdcxx-release"
-    },
-    {
-      "name": "debug-clang-libcxx",
-      "displayName": "Debug - Clang + libc++",
-      "inherits": "clang22-libcxx-debug"
-    },
-    {
-      "name": "release-clang-libcxx",
-      "displayName": "Release - Clang + libc++",
-      "inherits": "clang22-libcxx-release"
-    },
-    {
-      "name": "debug-msvc",
-      "displayName": "Debug - MSVC",
-      "generator": "Visual Studio 18 2026",
-      "inherits": "msvc-debug",
-      "condition": {
-        "type": "equals",
-        "lhs": "${hostSystemName}",
-        "rhs": "Windows"
-      }
-    },
-    {
-      "name": "release-msvc",
-      "displayName": "Release - MSVC",
-      "generator": "Visual Studio 18 2026",
-      "inherits": "msvc-release",
-      "condition": {
-        "type": "equals",
-        "lhs": "${hostSystemName}",
-        "rhs": "Windows"
-      }
-    },
-    {
-      "name": "clang22-libcxx",
-      "displayName": "Debug, clang-22 + libc++",
-      "inherits": "clang22-libcxx-debug"
-    }
-  ],
-  "buildPresets": [
-    {
-      "name": "gcc-15-debug",
-      "configurePreset": "gcc-15-debug"
-    },
-    {
-      "name": "gcc-15-coverage",
-      "configurePreset": "gcc-15-coverage"
-    },
-    {
-      "name": "gcc-15-release",
-      "configurePreset": "gcc-15-release"
-    },
-    {
-      "name": "gcc-15-asan",
-      "configurePreset": "gcc-15-asan"
-    },
-    {
-      "name": "gcc-15-tsan",
-      "configurePreset": "gcc-15-tsan"
-    },
-    {
-      "name": "clang22-libcxx-debug",
-      "configurePreset": "clang22-libcxx-debug"
-    },
-    {
-      "name": "clang22-libcxx-release",
-      "configurePreset": "clang22-libcxx-release"
-    },
-    {
-      "name": "clang22-libstdcxx-debug",
-      "configurePreset": "clang22-libstdcxx-debug"
-    },
-    {
-      "name": "clang22-libstdcxx-release",
-      "configurePreset": "clang22-libstdcxx-release"
-    },
-    {
-      "name": "msvc-debug",
-      "configurePreset": "msvc-debug",
-      "configuration": "Debug"
-    },
-    {
-      "name": "msvc-release",
-      "configurePreset": "msvc-release",
-      "configuration": "Release"
-    },
-    {
-      "name": "dev",
-      "configurePreset": "dev",
-      "configuration": "Debug"
-    },
-    {
-      "name": "debug",
-      "configurePreset": "debug",
-      "configuration": "Debug"
-    },
-    {
-      "name": "release",
-      "configurePreset": "release",
-      "configuration": "Release"
-    },
-    {
-      "name": "debug-gcc",
-      "configurePreset": "debug-gcc",
-      "configuration": "Debug"
-    },
-    {
-      "name": "release-gcc",
-      "configurePreset": "release-gcc",
-      "configuration": "Release"
-    },
-    {
-      "name": "debug-clang",
-      "configurePreset": "debug-clang",
-      "configuration": "Debug"
-    },
-    {
-      "name": "release-clang",
-      "configurePreset": "release-clang",
-      "configuration": "Release"
-    },
-    {
-      "name": "debug-clang-libcxx",
-      "configurePreset": "debug-clang-libcxx",
-      "configuration": "Debug"
-    },
-    {
-      "name": "release-clang-libcxx",
-      "configurePreset": "release-clang-libcxx",
-      "configuration": "Release"
-    },
-    {
-      "name": "debug-msvc",
-      "configurePreset": "debug-msvc",
-      "configuration": "Debug"
-    },
-    {
-      "name": "release-msvc",
-      "configurePreset": "release-msvc",
-      "configuration": "Release"
-    },
-    {
-      "name": "clang22-libcxx",
-      "configurePreset": "clang22-libcxx"
-    }
-  ],
-  "testPresets": [
-    {
-      "name": "gcc-15-debug",
-      "inherits": "test-base",
-      "configurePreset": "gcc-15-debug"
-    },
-    {
-      "name": "gcc-15-coverage",
-      "inherits": "test-base",
-      "configurePreset": "gcc-15-coverage"
-    },
-    {
-      "name": "gcc-15-release",
-      "inherits": "test-base",
-      "configurePreset": "gcc-15-release"
-    },
-    {
-      "name": "gcc-15-asan",
-      "inherits": "test-base",
-      "configurePreset": "gcc-15-asan",
-      "environment": {
-        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
-        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
-      }
-    },
-    {
-      "name": "gcc-15-tsan",
-      "inherits": "test-base",
-      "configurePreset": "gcc-15-tsan",
-      "environment": {
-        "TSAN_OPTIONS": "halt_on_error=1"
-      }
-    },
-    {
-      "name": "clang22-libcxx-debug",
-      "inherits": "test-base",
-      "configurePreset": "clang22-libcxx-debug"
-    },
-    {
-      "name": "clang22-libcxx-release",
-      "inherits": "test-base",
-      "configurePreset": "clang22-libcxx-release"
-    },
-    {
-      "name": "clang22-libstdcxx-debug",
-      "inherits": "test-base",
-      "configurePreset": "clang22-libstdcxx-debug"
-    },
-    {
-      "name": "clang22-libstdcxx-release",
-      "inherits": "test-base",
-      "configurePreset": "clang22-libstdcxx-release"
-    },
-    {
-      "name": "msvc-debug",
-      "inherits": "test-base",
-      "configurePreset": "msvc-debug",
-      "configuration": "Debug"
-    },
-    {
-      "name": "msvc-release",
-      "inherits": "test-base",
-      "configurePreset": "msvc-release",
-      "configuration": "Release"
-    },
-    {
-      "name": "test-base",
-      "hidden": true,
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "dev",
-      "configurePreset": "dev",
-      "configuration": "Debug",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "debug",
-      "configurePreset": "debug",
-      "configuration": "Debug",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "release",
-      "configurePreset": "release",
-      "configuration": "Release",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "debug-gcc",
-      "configurePreset": "debug-gcc",
-      "configuration": "Debug",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "release-gcc",
-      "configurePreset": "release-gcc",
-      "configuration": "Release",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "debug-clang",
-      "configurePreset": "debug-clang",
-      "configuration": "Debug",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "release-clang",
-      "configurePreset": "release-clang",
-      "configuration": "Release",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "debug-clang-libcxx",
-      "configurePreset": "debug-clang-libcxx",
-      "configuration": "Debug",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "release-clang-libcxx",
-      "configurePreset": "release-clang-libcxx",
-      "configuration": "Release",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "debug-msvc",
-      "configurePreset": "debug-msvc",
-      "configuration": "Debug",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "release-msvc",
-      "configurePreset": "release-msvc",
-      "configuration": "Release",
-      "output": {
-        "outputOnFailure": true
-      }
-    },
-    {
-      "name": "clang22-libcxx",
-      "configurePreset": "clang22-libcxx",
-      "output": {
-        "outputOnFailure": true
-      }
-    }
-  ]
+    "version": 7,
+    "cmakeMinimumRequired": {
+        "major": 4,
+        "minor": 1,
+        "patch": 2
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "AW_TPL_BUILD_TESTS": "ON",
+                "AW_TPL_WARNINGS_AS_ERRORS": "ON"
+            }
+        },
+        {
+            "name": "cfg-debug",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "cfg-release",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "gcc-15-base",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "g++-15"
+            }
+        },
+        {
+            "name": "gcc-15-debug",
+            "inherits": [
+                "gcc-15-base",
+                "cfg-debug"
+            ]
+        },
+        {
+            "name": "gcc-15-release",
+            "inherits": [
+                "gcc-15-base",
+                "cfg-release"
+            ]
+        },
+        {
+            "name": "gcc-15-coverage",
+            "inherits": "gcc-15-debug",
+            "cacheVariables": {
+                "AW_ENABLE_COVERAGE": "ON",
+                "COVERAGE_GCOV_EXECUTABLE": "gcov-15"
+            }
+        },
+        {
+            "name": "gcc-15-asan",
+            "inherits": "gcc-15-debug",
+            "cacheVariables": {
+                "AW_SANITIZE": "address"
+            }
+        },
+        {
+            "name": "gcc-15-tsan",
+            "inherits": "gcc-15-debug",
+            "cacheVariables": {
+                "AW_SANITIZE": "thread"
+            }
+        },
+        {
+            "name": "clang22-libcxx-base",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++-22",
+                "CMAKE_CXX_FLAGS": "-stdlib=libc++",
+                "CMAKE_EXE_LINKER_FLAGS": "-stdlib=libc++ -static-libstdc++ -lc++abi"
+            }
+        },
+        {
+            "name": "clang22-libcxx-debug",
+            "inherits": [
+                "clang22-libcxx-base",
+                "cfg-debug"
+            ]
+        },
+        {
+            "name": "clang22-libcxx-release",
+            "inherits": [
+                "clang22-libcxx-base",
+                "cfg-release"
+            ]
+        },
+        {
+            "name": "clang22-libstdcxx-base",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++-22",
+                "CMAKE_CXX_FLAGS": "-stdlib=libstdc++"
+            }
+        },
+        {
+            "name": "clang22-libstdcxx-debug",
+            "inherits": [
+                "clang22-libstdcxx-base",
+                "cfg-debug"
+            ]
+        },
+        {
+            "name": "clang22-libstdcxx-release",
+            "inherits": [
+                "clang22-libstdcxx-base",
+                "cfg-release"
+            ]
+        },
+        {
+            "name": "msvc-base",
+            "hidden": true,
+            "inherits": "base",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "cl",
+                "CMAKE_CXX_COMPILER": "cl"
+            }
+        },
+        {
+            "name": "msvc-debug",
+            "inherits": [
+                "msvc-base",
+                "cfg-debug"
+            ]
+        },
+        {
+            "name": "msvc-release",
+            "inherits": [
+                "msvc-base",
+                "cfg-release"
+            ],
+            "cacheVariables": {
+                "AW_TPL_BUILD_TESTS": "OFF"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "gcc-15-debug",
+            "configurePreset": "gcc-15-debug"
+        },
+        {
+            "name": "gcc-15-release",
+            "configurePreset": "gcc-15-release"
+        },
+        {
+            "name": "gcc-15-coverage",
+            "configurePreset": "gcc-15-coverage"
+        },
+        {
+            "name": "gcc-15-asan",
+            "configurePreset": "gcc-15-asan"
+        },
+        {
+            "name": "gcc-15-tsan",
+            "configurePreset": "gcc-15-tsan"
+        },
+        {
+            "name": "clang22-libcxx-debug",
+            "configurePreset": "clang22-libcxx-debug"
+        },
+        {
+            "name": "clang22-libcxx-release",
+            "configurePreset": "clang22-libcxx-release"
+        },
+        {
+            "name": "clang22-libstdcxx-debug",
+            "configurePreset": "clang22-libstdcxx-debug"
+        },
+        {
+            "name": "clang22-libstdcxx-release",
+            "configurePreset": "clang22-libstdcxx-release"
+        },
+        {
+            "name": "msvc-debug",
+            "configurePreset": "msvc-debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "msvc-release",
+            "configurePreset": "msvc-release",
+            "configuration": "Release"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "test-base",
+            "hidden": true,
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "gcc-15-debug",
+            "inherits": "test-base",
+            "configurePreset": "gcc-15-debug"
+        },
+        {
+            "name": "gcc-15-release",
+            "inherits": "test-base",
+            "configurePreset": "gcc-15-release"
+        },
+        {
+            "name": "gcc-15-coverage",
+            "inherits": "test-base",
+            "configurePreset": "gcc-15-coverage"
+        },
+        {
+            "name": "gcc-15-asan",
+            "inherits": "test-base",
+            "configurePreset": "gcc-15-asan",
+            "environment": {
+                "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+                "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+            }
+        },
+        {
+            "name": "gcc-15-tsan",
+            "inherits": "test-base",
+            "configurePreset": "gcc-15-tsan",
+            "environment": {
+                "TSAN_OPTIONS": "halt_on_error=1"
+            }
+        },
+        {
+            "name": "clang22-libcxx-debug",
+            "inherits": "test-base",
+            "configurePreset": "clang22-libcxx-debug"
+        },
+        {
+            "name": "clang22-libcxx-release",
+            "inherits": "test-base",
+            "configurePreset": "clang22-libcxx-release"
+        },
+        {
+            "name": "clang22-libstdcxx-debug",
+            "inherits": "test-base",
+            "configurePreset": "clang22-libstdcxx-debug"
+        },
+        {
+            "name": "clang22-libstdcxx-release",
+            "inherits": "test-base",
+            "configurePreset": "clang22-libstdcxx-release"
+        },
+        {
+            "name": "msvc-debug",
+            "inherits": "test-base",
+            "configurePreset": "msvc-debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "msvc-release",
+            "inherits": "test-base",
+            "configurePreset": "msvc-release",
+            "configuration": "Release"
+        }
+    ]
 }
