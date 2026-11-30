@@ -17,3 +17,8 @@ else()
     aw_test_target(NAME tpl SOURCES ${AW_TPL_TEST_SOURCES}
         LINK_TARGET aw::tpl)
 endif()
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 22)
+    # Catch2 uses __COUNTER__, which Clang 22 diagnoses as a C2y extension.
+    target_compile_options(tpl_tests PRIVATE -Wno-c2y-extensions)
+endif()
