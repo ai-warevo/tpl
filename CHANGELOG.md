@@ -19,6 +19,14 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 - Comprehensive test coverage for edge cases: Task stateless exceptions, CancellationToken operations, exception messages, and move-only result handling
 - Tests for TaskGroup, ThreadPool, when_any/when_all with heterogeneous types, and co_spawn edge cases
 
+## [4.2.8] - 2026-11-30
+
+### Fixed
+
+- fixes
+- fixes
+- fixes
+
 ## [4.2.7] - 2026-11-30
 
 ### Fixed
