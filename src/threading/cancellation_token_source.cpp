@@ -36,7 +36,7 @@ void CancellationTokenSource::cancel_after(std::chrono::milliseconds delay) {
             st->cancel();
         } catch (...) {
             // A throwing user callback must not take the timer coroutine down; all callbacks already ran.
-            (void)std::current_exception(); // swallow
+            [[maybe_unused]] auto _ = std::current_exception();
         }
         co_return;
     }(std::move(state), delay)
