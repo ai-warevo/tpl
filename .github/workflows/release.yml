@@ -1,36 +1,78 @@
-# Release — promote changelog and publish GitHub Release
-#
-# Triggered on:
-#   - Tag push (v*)
-#   - Manual workflow_dispatch for dry-run or override version
-#
-# Delegates to reusable-release.yml for version derivation, changelog promotion,
-# and release publication. The aw::tpl project build is minimal (no Docker);
-# the release job simply publishes the changelog-derived version.
-
+# Release — resolve version, build/test, sanitize, and publish.
 name: Release
 
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version override (X.Y.Z); use auto to derive from CHANGELOG.md'
+        description: 'Version override (X.Y.Z); use auto to resolve from VERSION and CHANGELOG.md'
         required: false
         default: auto
         type: string
 
 permissions:
   contents: write
-  actions: write
+  actions: read
 
 jobs:
-  release:
-    uses: ai-warevo/.github/.github/workflows/reusable-release.yml@main
+  resolve_manual:
+    if: ${{ inputs.version != 'auto' && inputs.version != '' }}
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release_notes: ${{ steps.version.outputs.release_notes }}
+    steps:
+      - id: version
+        env:
+          VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Version must use X.Y.Z semver format" >&2
+            exit 1
+          fi
+          printf 'version=%s\n' "$VERSION" >> "$GITHUB_OUTPUT"
+          printf 'release_notes=Manual release of aw::tpl %s\n' "$VERSION" >> "$GITHUB_OUTPUT"
+
+  resolve_from_catalog:
+    if: ${{ inputs.version == 'auto' || inputs.version == '' }}
+    uses: ai-warevo/.github/.github/workflows/reusable__release__resolve_version.yml@main
     with:
-      version: ${{ inputs.version || 'auto' }}
+      version_source: version_file
+      version_file_path: VERSION
+
+  build:
+    needs: [resolve_manual, resolve_from_catalog]
+    if: ${{ always() && (needs.resolve_manual.result == 'success' || needs.resolve_from_catalog.result == 'success') }}
+    uses: ai-warevo/.github/.github/workflows/reusable__common__build_cpp23.yml@main
+    with:
+      upload_artifacts: true
+      artifacts_base_path: dist
+      new_version_number: ${{ needs.resolve_manual.outputs.version || needs.resolve_from_catalog.outputs.version }}
+      lint_cmd: make lint
+      build_cmd: make build-release
+      test_cmd: make test
+      version_file_path: VERSION
+
+  sanitizers:
+    needs: [resolve_manual, resolve_from_catalog]
+    if: ${{ always() && (needs.resolve_manual.result == 'success' || needs.resolve_from_catalog.result == 'success') }}
+    uses: ai-warevo/.github/.github/workflows/reusable__common__sanitizers_cpp23.yml@main
+    with:
+      build_cmd: make build
+      test_cmd: make test
+      working_directory: .
+
+  publish:
+    needs: [resolve_manual, resolve_from_catalog, build, sanitizers]
+    if: ${{ always() && needs.build.result == 'success' && needs.sanitizers.result == 'success' && (needs.resolve_manual.result == 'success' || needs.resolve_from_catalog.result == 'success') }}
+    uses: ai-warevo/.github/.github/workflows/reusable__release__publish.yml@main
+    with:
+      version: ${{ needs.resolve_manual.outputs.version || needs.resolve_from_catalog.outputs.version }}
+      release_notes: ${{ needs.resolve_manual.outputs.release_notes || needs.resolve_from_catalog.outputs.release_notes }}
+      release_notes_footer: |
+        ### What's Included
+        - Optimized `aw::tpl` C++23 library install artifacts.
+        - Build, test, sanitizer, and coverage verification from the shared CI catalog.
     permissions:
       contents: write
-      actions: write
