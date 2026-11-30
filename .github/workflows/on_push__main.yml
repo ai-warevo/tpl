@@ -43,7 +43,7 @@ jobs:
       pages_branch: gh-pages
       badges_branch: badges
       working_directory: .
-      coverage_cmd: make ci-coverage
+      coverage_cmd: make coverage
       coverage_artifacts_path: |
         coverage.xml
         coverage.svg
