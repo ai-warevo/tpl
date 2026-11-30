@@ -86,7 +86,7 @@
       "inherits": "clang22-base",
       "cacheVariables": {
         "CMAKE_CXX_FLAGS": "-stdlib=libc++",
-        "CMAKE_EXE_LINKER_FLAGS": "-stdlib=libc++ -lc++abi"
+        "CMAKE_EXE_LINKER_FLAGS": "-stdlib=libc++ -static-libstdc++ -lc++abi"
       }
     },
     {

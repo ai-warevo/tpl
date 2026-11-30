@@ -148,9 +148,10 @@ TEST_CASE("TaskState::finish returns noop when nobody waits", "[task][state]") {
     threading::tasks::detail::TaskState<void> ts;
     REQUIRE_FALSE(ts.is_ready());
 
-    // Check that the finish returns noop when no continuations are attached
+    // Compare observable no-op properties; libc++ may use a different no-op address per translation unit.
     auto handle = ts.finish();
-    REQUIRE(handle == std::noop_coroutine());
+    REQUIRE(handle);
+    REQUIRE_FALSE(handle.done());
     REQUIRE(ts.is_ready());
 
     // Check that we can't attach after completion
