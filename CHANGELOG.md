@@ -19,6 +19,28 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 - Comprehensive test coverage for edge cases: Task stateless exceptions, CancellationToken operations, exception messages, and move-only result handling
 - Tests for TaskGroup, ThreadPool, when_any/when_all with heterogeneous types, and co_spawn edge cases
 
+## [4.2.6] - 2026-11-30
+
+### Fixed
+
+- fixes
+- fixes
+- fixes
+- fixes
+- fixes
+- fixes
+- fixes
+- fixes
+- warn
+- suppress unused parameter warning in test helper
+- remove sleep_for-based test from test_spawn (non-deterministic)
+- resolve clang nodiscard warnings in tests
+- add --coverage flags when AW_TPL_ENABLE_COVERAGE is ON
+- add --coverage flags when AW_TPL_ENABLE_COVERAGE is ON
+- don't exclude tests from coverage — tests generate coverage data
+- use exclude instead of filter for gcovr coverage
+- remove trailing slashes from gcovr_source_filter
+
 ## [4.2.5] - 2026-11-22
 
 ### Changed
