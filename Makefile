@@ -1,6 +1,12 @@
 VERSION ?= 0.0.1
 PRESET  ?= gcc-15-debug
 
+# ── Toolchains & Conan ──
+CONAN_PROFILE := $(subst .,-,$(basename $(subst -,.,$(PRESET))))
+CONAN_PROFILE_PATH := conan/profiles/$(CONAN_PROFILE)
+BUILD_TYPE    := $(if $(filter %-release,$(PRESET)),Release,Debug)
+CONAN_FILE    ?= conanfile.py
+
 # ── Format & Lint ──
 CLANG_FORMAT ?= clang-format-22
 LINT_PRESET  ?= clang-22-libcxx-debug
@@ -36,13 +42,14 @@ CPP_SOURCE_FILES = $(shell find src tests -type f \( -false $(patsubst %,-o -nam
 # Debug/Release install config: check for explicit -debug suffix to avoid false matches
 CMAKE_INSTALL_CONFIG := $(if $(filter %-debug,$(PRESET)),Debug,Release)
 
-.PHONY: help format format-staged lint lint-staged build test asan tsan coverage clean
+.PHONY: help format format-staged lint lint-staged build test asan tsan coverage clean deps update-deps
 
 help:
 	@echo "Reusable Makefile (v$(VERSION), default PRESET=$(PRESET))"
 	@echo ""
 	@echo "Targets:"
 	@echo "  make help           Show this help message"
+	@echo "  make deps           Install Conan dependencies for PRESET"
 	@echo "  make format         Format all C/C++ files with clang-format"
 	@echo "  make format-staged  Format staged C/C++ files and re-add to git"
 	@echo "  make lint           Run clang-format check and clang-tidy ($(LINT_PRESET))"
@@ -61,6 +68,7 @@ help:
 	@echo "  msvc-debug | msvc-release"
 	@echo ""
 	@echo "Examples:"
+	@echo "  make deps PRESET=gcc-15-debug"
 	@echo "  make build PRESET=gcc-15-debug"
 	@echo "  make test  PRESET=gcc-15-debug"
 
@@ -117,10 +125,17 @@ lint-staged:
 		echo "No staged C/C++ files to lint"; \
 	fi
 
-build:
+deps:
+	conan install $(CONAN_FILE) -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --output-folder=build/$(PRESET) --build=missing
+
+update-deps:
+	conan remove "aw_tpl/*" -c
+	conan install $(CONAN_FILE) -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --output-folder=build/$(PRESET) --build=missing
+
+build: deps
 	cmake --preset $(PRESET)
 	cmake --build --preset $(PRESET) --parallel
-	cmake --install build/$(PRESET) --config $(CMAKE_INSTALL_CONFIG) --prefix dist/$(PRESET)
+	cmake --install build/$(PRESET) --config $(CMAKE_INSTALL_CONFIG)
 
 test:
 	ctest --preset $(PRESET) --output-on-failure

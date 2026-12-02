@@ -58,31 +58,25 @@ target_link_libraries(aw_tpl PUBLIC Threads::Threads)
 # Tests
 include(CTest)
 if(AW_TPL_BUILD_TESTS AND BUILD_TESTING)
-    if(NOT Catch2_FOUND)
-        find_package(Catch2 QUIET)
+    find_package(Catch2 REQUIRED)
+    
+    add_executable(tpl_tests
+        tests/test_thread_pool.cpp
+        tests/test_task.cpp
+        tests/test_when_all.cpp
+        tests/test_when_any.cpp
+        tests/test_when_any_callbacks.cpp
+        tests/test_cancellation.cpp
+        tests/test_task_group.cpp
+        tests/test_spawn.cpp
+    )
+    target_link_libraries(tpl_tests PRIVATE aw::tpl Catch2::Catch2WithMain)
+    
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 22)
+        target_compile_options(tpl_tests PRIVATE -Wno-c2y-extensions)
     endif()
     
-    if(Catch2_FOUND)
-        add_executable(tpl_tests
-            tests/test_thread_pool.cpp
-            tests/test_task.cpp
-            tests/test_when_all.cpp
-            tests/test_when_any.cpp
-            tests/test_when_any_callbacks.cpp
-            tests/test_cancellation.cpp
-            tests/test_task_group.cpp
-            tests/test_spawn.cpp
-        )
-        target_link_libraries(tpl_tests PRIVATE aw::tpl Catch2::Catch2WithMain)
-        
-        if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 22)
-            target_compile_options(tpl_tests PRIVATE -Wno-c2y-extensions)
-        endif()
-        
-        add_test(NAME tpl COMMAND tpl_tests)
-    else()
-        message(STATUS "Catch2 not found; skipping tpl_tests")
-    endif()
+    add_test(NAME tpl COMMAND tpl_tests)
 endif()
 
 # Install

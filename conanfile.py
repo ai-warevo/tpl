@@ -1,15 +1,15 @@
 from conan import ConanFile
-from conan.tools.cmake import CMake, cmake_layout, CMakeToolchain, CMakeDeps
+from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps
 from conan.tools.files import copy, load
 import os
 
 
 class AwTplConan(ConanFile):
-    name = "aw-tpl"
+    name = "aw_tpl"
 
     def set_version(self):
-        # Runs at export time in the original recipe folder
         self.version = load(self, os.path.join(self.recipe_folder, "VERSION")).strip()
+    
     description = "C++23 coroutine scheduling and task library"
     license = "MIT"
     settings = "os", "compiler", "build_type", "arch"
@@ -21,8 +21,8 @@ class AwTplConan(ConanFile):
         if self.settings.os == "Windows":
             del self.options.fPIC
 
-    def layout(self):
-        cmake_layout(self)
+    def build_requirements(self):
+        self.test_requires("catch2/[>=3.0]")
 
     def generate(self):
         tc = CMakeToolchain(self)
@@ -54,5 +54,5 @@ class AwTplConan(ConanFile):
     def package_info(self):
         self.cpp_info.includedirs = ["include"]
         self.cpp_info.libs = ["aw_tpl"]
-        self.cpp_info.set_property("cmake_target_name", "aw::tpl")
-        self.cpp_info.set_property("cmake_file_name", "aw-tpl")
+        self.cpp_info.set_property("cmake_target_name", "aw::aw_tpl")
+        self.cpp_info.set_property("cmake_file_name", "aw_tpl")
