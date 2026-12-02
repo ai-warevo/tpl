@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+
+include(${CMAKE_CURRENT_LIST_DIR}/aw_tplTargets.cmake)
+
+check_required_components(aw-tpl)

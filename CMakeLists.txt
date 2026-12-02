@@ -91,7 +91,7 @@ if(AW_TPL_INSTALL)
     include(CMakePackageConfigHelpers)
     
     # Install library
-    install(TARGETS aw_tpl EXPORT tpl-targets
+    install(TARGETS aw_tpl EXPORT aw_tpl-targets
         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
@@ -101,27 +101,27 @@ if(AW_TPL_INSTALL)
     install(DIRECTORY include/aw DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
     
     # Install CMake config
-    install(EXPORT tpl-targets
-        FILE tplTargets.cmake
+    install(EXPORT aw_tpl-targets
+        FILE aw_tplTargets.cmake
         NAMESPACE aw::
-        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/tpl
+        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/aw_tpl
     )
     
     configure_package_config_file(
-        ${CMAKE_CURRENT_SOURCE_DIR}/tplConfig.cmake.in
-        ${CMAKE_CURRENT_BINARY_DIR}/tplConfig.cmake
-        INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/tpl
+        ${CMAKE_CURRENT_SOURCE_DIR}/aw_tplConfig.cmake.in
+        ${CMAKE_CURRENT_BINARY_DIR}/aw_tplConfig.cmake
+        INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/aw_tpl
     )
     
     write_basic_package_version_file(
-        ${CMAKE_CURRENT_BINARY_DIR}/tplConfigVersion.cmake
+        ${CMAKE_CURRENT_BINARY_DIR}/aw_tplConfigVersion.cmake
         VERSION ${PROJECT_VERSION}
         COMPATIBILITY SameMinorVersion
     )
     
     install(FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/tplConfig.cmake
-        ${CMAKE_CURRENT_BINARY_DIR}/tplConfigVersion.cmake
-        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/tpl
+        ${CMAKE_CURRENT_BINARY_DIR}/aw_tplConfig.cmake
+        ${CMAKE_CURRENT_BINARY_DIR}/aw_tplConfigVersion.cmake
+        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/aw_tpl
     )
 endif()
