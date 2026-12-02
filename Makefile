@@ -86,7 +86,8 @@ format-staged:
 	fi
 
 lint:
-	@if ! command -v $(CLANG_FORMAT) >/dev/null 2>&1 || ! command -v $(CLANG_TIDY) >/dev/null 2>&1; then \
+	@set -e; \
+	if ! command -v $(CLANG_FORMAT) >/dev/null 2>&1 || ! command -v $(CLANG_TIDY) >/dev/null 2>&1; then \
 		if [ "$$CI" = "true" ]; then \
 			echo "ERROR: $(CLANG_FORMAT) or $(CLANG_TIDY) not found in CI"; \
 			exit 1; \
@@ -119,6 +120,7 @@ update-deps:
 	conan install $(CONAN_FILE) -pr:a=$(CONAN_PROFILE_PATH) -s build_type=$(BUILD_TYPE) --output-folder=build/$(PRESET) --build=missing
 
 build: deps
+	rm -f CMakeUserPresets.json
 	cmake --preset $(PRESET)
 	cmake --build --preset $(PRESET) --config $(BUILD_TYPE) --parallel
 	cmake --install build/$(PRESET) --config $(CMAKE_INSTALL_CONFIG)
