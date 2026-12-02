@@ -87,36 +87,22 @@ format-staged:
 
 lint:
 	@if ! command -v $(CLANG_FORMAT) >/dev/null 2>&1 || ! command -v $(CLANG_TIDY) >/dev/null 2>&1; then \
+		if [ "$$CI" = "true" ]; then \
+			echo "ERROR: $(CLANG_FORMAT) or $(CLANG_TIDY) not found in CI"; \
+			exit 1; \
+		fi; \
 		echo "SKIP: lint tools not found"; \
 		exit 0; \
 	fi; \
-	if [ ! -f "build/$(LINT_PRESET)/compile_commands.json" ]; then \
-		echo "Generating compile_commands.json for linting..."; \
-		cmake --preset $(LINT_PRESET); \
-	fi; \
-	if [ -n "$(CPP_FILES)" ]; then \
-		$(CLANG_FORMAT) --dry-run --Werror $(CPP_FILES); \
-	fi; \
-	LINT_SOURCES=$$(for file in $(CPP_SOURCE_FILES); do \
-		if [ "$${file#tests/}" != "$$file" ] && ! grep -Fq "/$$file" "build/$(LINT_PRESET)/compile_commands.json"; then \
-			continue; \
-		fi; \
-		printf '%s\n' "$$file"; \
-	done); \
-	if [ -n "$$LINT_SOURCES" ]; then \
-		$(CLANG_TIDY) -p build/$(LINT_PRESET) $(CLANG_TIDY_WARNINGS_AS_ERRORS) $$LINT_SOURCES; \
-	else \
-		echo "OK (no source files to lint)"; \
-	fi
+	"$(MAKE)" build PRESET=$(LINT_PRESET); \
+	if [ -n "$(CPP_FILES)" ]; then $(CLANG_FORMAT) --dry-run --Werror $(CPP_FILES); fi; \
+	if [ -n "$(CPP_SOURCE_FILES)" ]; then $(CLANG_TIDY) -p build/$(LINT_PRESET) $(CLANG_TIDY_WARNINGS_AS_ERRORS) $(CPP_SOURCE_FILES); fi
 
 lint-staged:
 	@STAGED=$$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null | grep -E '$(CPP_EXT_REGEX)' || true); \
 	if [ -n "$$STAGED" ]; then \
 		$(CLANG_FORMAT) --dry-run --Werror $$STAGED; \
-		if [ ! -f "build/$(LINT_PRESET)/compile_commands.json" ]; then \
-			echo "Generating compile_commands.json for linting..."; \
-			cmake --preset $(LINT_PRESET); \
-		fi; \
+		"$(MAKE)" build PRESET=$(LINT_PRESET); \
 		STAGED_SRC=$$(echo "$$STAGED" | tr ' ' '\n' | grep -E '\.($(subst $(eval) ,|,$(SRC_EXTS)))$$' || true); \
 		if [ -n "$$STAGED_SRC" ]; then \
 			$(CLANG_TIDY) -p build/$(LINT_PRESET) $(CLANG_TIDY_WARNINGS_AS_ERRORS) $$STAGED_SRC; \
