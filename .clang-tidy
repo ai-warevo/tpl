@@ -57,6 +57,8 @@ Checks:
   - '-altera-*'
   - '-fuchsia-*'
   - '-android-*'
+  # Pragma once: forbid #pragma once (requires Clang-Tidy 21+; safely ignored on older versions)
+  - 'portability-avoid-pragma-once'
   # Pragma once: we use standard include guards, not pragma once
   - '-llvm-pragma-once'
   # Header guard: enforce standard include guards (AW_<PROJECT>_<PATH>_HPP)
@@ -120,5 +122,5 @@ Checks:
   - '-readability-isolate-declaration'
 
 WarningsAsErrors: '*'
-HeaderFilterRegex: '^(include|src)/'
+HeaderFilterRegex: '.*/tpl/(app|lib|include|src)/'
 FormatStyle: file
