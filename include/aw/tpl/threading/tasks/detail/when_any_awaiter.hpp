@@ -17,7 +17,7 @@ struct WhenAnyAwaiter {
     std::shared_ptr<WhenAnyState> state;
 
     [[nodiscard]] bool await_ready() const noexcept;
-    std::coroutine_handle<> await_suspend(std::coroutine_handle<> h) const;
+    [[nodiscard]] std::coroutine_handle<> await_suspend(std::coroutine_handle<> h) const;
     [[nodiscard]] std::size_t await_resume() const noexcept;
 };
 

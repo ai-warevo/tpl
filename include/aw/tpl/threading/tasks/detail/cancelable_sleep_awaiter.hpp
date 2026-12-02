@@ -14,7 +14,7 @@ namespace aw::tpl::threading::tasks::detail {
  *        (returned by @c async_sleep(duration, token)).
  */
 struct CancelableSleepAwaiter {
-    std::chrono::milliseconds duration;
+    std::chrono::milliseconds duration{};
     CancellationToken token;
 
     [[nodiscard]] bool await_ready() const;

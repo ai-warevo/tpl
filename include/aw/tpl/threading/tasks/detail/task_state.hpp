@@ -36,7 +36,7 @@ struct TaskState : TaskState<void> {
      * @return True for the first caller only (holds mtx to ensure atomicity).
      */
     bool try_take() noexcept {
-        std::lock_guard<std::mutex> lock{mtx};
+        std::scoped_lock lock{mtx};
         if (value_taken) {
             return false;
         }

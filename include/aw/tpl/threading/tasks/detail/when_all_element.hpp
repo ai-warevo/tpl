@@ -25,7 +25,7 @@ struct WhenAllElement<void> {
 };
 
 template <typename T>
-using WhenAllElementT = typename WhenAllElement<T>::type;
+using WhenAllElementT = WhenAllElement<T>::type;
 
 } // namespace aw::tpl::threading::tasks::detail
 
