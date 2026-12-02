@@ -15,6 +15,7 @@
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/dist/${presetName}",
                 "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/build/${presetName}/conan_toolchain.cmake",
+                "CMAKE_PREFIX_PATH": "${sourceDir}/build/${presetName}",
                 "AW_TPL_BUILD_TESTS": "ON",
                 "AW_TPL_WARNINGS_AS_ERRORS": "ON"
             }
