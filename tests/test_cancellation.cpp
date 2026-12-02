@@ -25,12 +25,12 @@ struct IWorker {
 // Hand-written recording mock (FakeIt's vtable tricks crash/hang under newer GCC and sanitizers).
 struct RecordingWorker final : IWorker {
     int step(int x) override {
-        std::lock_guard lock(mtx);
+        std::scoped_lock lock(mtx);
         step_args.push_back(x);
         return x + 1;
     }
     void on_cancel() override {
-        std::lock_guard lock(mtx);
+        std::scoped_lock lock(mtx);
         ++cancel_calls;
     }
 
@@ -105,7 +105,7 @@ TEST_CASE("Cooperative cancellation with recording mock verification", "[cancell
     cts.cancel();
 
     REQUIRE_THROWS_AS(task.result(), OperationCanceledException);
-    std::lock_guard lock(mock.mtx);
+    std::scoped_lock lock(mock.mtx);
     REQUIRE(mock.step_args == std::vector<int>{10}); // step(11) never happens
     REQUIRE(mock.cancel_calls == 1);
 }

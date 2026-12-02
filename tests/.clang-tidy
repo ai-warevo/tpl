@@ -102,3 +102,5 @@ Checks:
   # Noexcept swap: Catch2 unique_ptr swap
   - '-cppcoreguidelines-noexcept-swap'
   - '-performance-noexcept-swap'
+  # Unchecked container access: test code uses fixed indices in known-size containers
+  - '-cppcoreguidelines-pro-bounds-avoid-unchecked-container-access'

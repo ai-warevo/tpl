@@ -20,14 +20,14 @@
             }
         },
         {
-            "name": "cfg-debug",
+            "name": "base-debug",
             "hidden": true,
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
         },
         {
-            "name": "cfg-release",
+            "name": "base-release",
             "hidden": true,
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
@@ -45,14 +45,14 @@
             "name": "gcc-15-debug",
             "inherits": [
                 "gcc-15-base",
-                "cfg-debug"
+                "base-debug"
             ]
         },
         {
             "name": "gcc-15-release",
             "inherits": [
                 "gcc-15-base",
-                "cfg-release"
+                "base-release"
             ]
         },
         {
@@ -91,14 +91,14 @@
             "name": "clang-22-libcxx-debug",
             "inherits": [
                 "clang-22-libcxx-base",
-                "cfg-debug"
+                "base-debug"
             ]
         },
         {
             "name": "clang-22-libcxx-release",
             "inherits": [
                 "clang-22-libcxx-base",
-                "cfg-release"
+                "base-release"
             ]
         },
         {
@@ -114,38 +114,44 @@
             "name": "clang-22-libstdcxx-debug",
             "inherits": [
                 "clang-22-libstdcxx-base",
-                "cfg-debug"
+                "base-debug"
             ]
         },
         {
             "name": "clang-22-libstdcxx-release",
             "inherits": [
                 "clang-22-libstdcxx-base",
-                "cfg-release"
+                "base-release"
             ]
         },
         {
             "name": "msvc-base",
             "hidden": true,
-            "inherits": "base",
-            "generator": "Ninja",
+            "generator": "Visual Studio 18 2026",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "cl",
                 "CMAKE_CXX_COMPILER": "cl"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
             }
         },
         {
             "name": "msvc-debug",
+            "displayName": "MSVC Debug",
             "inherits": [
                 "msvc-base",
-                "cfg-debug"
+                "base-debug"
             ]
         },
         {
             "name": "msvc-release",
+            "displayName": "MSVC Release",
             "inherits": [
                 "msvc-base",
-                "cfg-release"
+                "base-release"
             ],
             "cacheVariables": {
                 "AW_TPL_BUILD_TESTS": "OFF"
