@@ -192,24 +192,22 @@ TEST_CASE("when_all with single task", "[when_all]") {
 TEST_CASE("when_all with heterogeneous void task", "[when_all]") {
     auto void_task = []() -> Task<void> { co_return; };
     auto int_task = []() -> Task<int> { co_return 5; };
-    
+
     auto combined = [](Task<void> v, Task<int> i) -> Task<void> {
-        (void)co_await when_all(v, i);  // Explicitly ignore result
+        (void)co_await when_all(v, i); // Explicitly ignore result
     };
-    
+
     REQUIRE_NOTHROW(combined(void_task(), int_task()).wait());
 }
 
 TEST_CASE("when_all with vector of move-only result tasks", "[when_all][move]") {
-    auto make_ptr = [](int val) -> Task<std::unique_ptr<int>> {
-        co_return std::make_unique<int>(val);
-    };
-    
+    auto make_ptr = [](int val) -> Task<std::unique_ptr<int>> { co_return std::make_unique<int>(val); };
+
     std::vector<Task<std::unique_ptr<int>>> tasks;
     tasks.push_back(make_ptr(1));
     tasks.push_back(make_ptr(2));
     tasks.push_back(make_ptr(3));
-    
+
     auto results = when_all(std::move(tasks)).result();
     REQUIRE(results.size() == 3);
     REQUIRE(*results[0] == 1);

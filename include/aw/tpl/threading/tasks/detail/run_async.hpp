@@ -27,4 +27,4 @@ auto run_async(Func fn) -> Task<std::invoke_result_t<Func>> {
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_RUN_ASYNC_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_RUN_ASYNC_HPP

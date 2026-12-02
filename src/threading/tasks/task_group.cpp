@@ -10,14 +10,14 @@
 namespace aw::tpl::threading::tasks {
 
 void TaskGroup::add(std::size_t count) {
-    std::lock_guard lock(mtx_);
+    std::scoped_lock lock(mtx_);
     count_ += count;
 }
 
 void TaskGroup::done() {
     std::vector<std::coroutine_handle<>> to_resume;
     {
-        std::lock_guard lock(mtx_);
+        std::scoped_lock lock(mtx_);
         if (count_ == 0) {
             throw std::logic_error("TaskGroup::done() called without a matching add().");
         }
@@ -30,13 +30,11 @@ void TaskGroup::done() {
         }
     }
     // `this` is not touched below: the group may already be gone.
-    std::ranges::for_each(to_resume, [](std::coroutine_handle<> h) {
-        threading::detail::schedule_on_pool(h);
-    });
+    std::ranges::for_each(to_resume, [](std::coroutine_handle<> h) { threading::detail::schedule_on_pool(h); });
 }
 
 std::size_t TaskGroup::pending() const {
-    std::lock_guard lock(mtx_);
+    std::scoped_lock lock(mtx_);
     return count_;
 }
 
@@ -58,7 +56,7 @@ bool TaskGroupAwaiter::await_ready() const {
 }
 
 bool TaskGroupAwaiter::await_suspend(std::coroutine_handle<> awaiting) const {
-    std::lock_guard lock(group.mtx_);
+    std::scoped_lock lock(group.mtx_);
     if (group.count_ == 0) {
         return false;
     }

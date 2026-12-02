@@ -73,4 +73,4 @@ private:
 
 } // namespace aw::tpl::threading
 
-#endif  // AW_TPL_THREADING_CANCELLATION_TOKEN_HPP
+#endif // AW_TPL_THREADING_CANCELLATION_TOKEN_HPP

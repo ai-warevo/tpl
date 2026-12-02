@@ -17,10 +17,10 @@ struct WhenAnyAwaiter {
     std::shared_ptr<WhenAnyState> state;
 
     [[nodiscard]] bool await_ready() const noexcept;
-    std::coroutine_handle<> await_suspend(std::coroutine_handle<> h);
+    std::coroutine_handle<> await_suspend(std::coroutine_handle<> h) const;
     [[nodiscard]] std::size_t await_resume() const noexcept;
 };
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_WHEN_ANY_AWAITER_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_WHEN_ANY_AWAITER_HPP

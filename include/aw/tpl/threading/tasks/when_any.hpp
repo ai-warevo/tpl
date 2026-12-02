@@ -67,9 +67,8 @@ Task<Task<T>> when_any(std::vector<Task<T>> tasks) {
         // Attach a callback that tries to complete the when_any state when this task finishes.
         std::size_t index = i;
         const auto& when_any_state = state;
-        bool attached = task_state->try_attach_completion_callback([index, when_any_state]() {
-            when_any_state->try_complete(index);
-        });
+        bool attached = task_state->try_attach_completion_callback(
+            [index, when_any_state]() { when_any_state->try_complete(index); });
 
         // If attachment failed (task completed concurrently), try to claim the win.
         if (!attached && state->try_complete(i)) {
@@ -116,4 +115,4 @@ auto when_any(const Task<Ts>&... tasks) {
 
 } // namespace aw::tpl::threading::tasks
 
-#endif  // AW_TPL_THREADING_TASKS_WHEN_ANY_HPP
+#endif // AW_TPL_THREADING_TASKS_WHEN_ANY_HPP

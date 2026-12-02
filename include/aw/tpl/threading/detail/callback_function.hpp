@@ -26,4 +26,4 @@ using CallbackFunction = std::function<Signature>;
 
 } // namespace aw::tpl::threading::detail
 
-#endif  // AW_TPL_THREADING_DETAIL_CALLBACK_FUNCTION_HPP
+#endif // AW_TPL_THREADING_DETAIL_CALLBACK_FUNCTION_HPP

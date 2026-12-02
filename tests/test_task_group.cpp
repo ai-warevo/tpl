@@ -126,7 +126,7 @@ TEST_CASE("TaskGroup add with count greater than 1", "[task_group]") {
 TEST_CASE("TaskGroup multiple done calls throw correctly", "[task_group]") {
     TaskGroup group;
     REQUIRE_THROWS_AS(group.done(), std::logic_error);
-    
+
     group.add();
     group.done();
     REQUIRE_THROWS_AS(group.done(), std::logic_error);

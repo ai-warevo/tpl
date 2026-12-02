@@ -17,4 +17,4 @@ struct InitialScheduleAwaiter {
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_INITIAL_SCHEDULE_AWAITER_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_INITIAL_SCHEDULE_AWAITER_HPP

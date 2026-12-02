@@ -504,13 +504,11 @@ TEST_CASE("Three coroutines await the same Task<int>", "[task]") {
         co_await async_sleep(50ms);
         co_return 7;
     };
-    
+
     Task<int> shared = slow();
-    
-    auto consumer = [](Task<int> t) -> Task<int> {
-        co_return co_await t;
-    };
-    
+
+    auto consumer = [](Task<int> t) -> Task<int> { co_return co_await t; };
+
     auto result1 = when_all(consumer(shared), consumer(shared), consumer(shared)).result();
     REQUIRE(std::get<0>(result1) == 7);
     REQUIRE(std::get<1>(result1) == 7);

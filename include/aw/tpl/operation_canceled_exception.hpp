@@ -43,4 +43,4 @@ private:
 
 } // namespace aw::tpl
 
-#endif  // AW_TPL_OPERATION_CANCELED_EXCEPTION_HPP
+#endif // AW_TPL_OPERATION_CANCELED_EXCEPTION_HPP

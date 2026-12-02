@@ -51,4 +51,4 @@ private:
 
 } // namespace aw::tpl
 
-#endif  // AW_TPL_TIMEOUT_EXCEPTION_HPP
+#endif // AW_TPL_TIMEOUT_EXCEPTION_HPP

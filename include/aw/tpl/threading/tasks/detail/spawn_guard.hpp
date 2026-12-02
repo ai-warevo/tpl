@@ -38,4 +38,4 @@ Task<void> spawn_guard(Task<T> task, std::function<void(std::exception_ptr)> han
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_SPAWN_GUARD_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_SPAWN_GUARD_HPP

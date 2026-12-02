@@ -41,6 +41,8 @@ Checks:
   - '-cppcoreguidelines-avoid-non-const-global-variables'
   # Internal linkage: public API functions must be externally visible
   - '-misc-use-internal-linkage'
+  # Anonymous namespace: already provides internal linkage, no need for static
+  - '-llvm-prefer-static-over-anonymous-namespace'
   # Special member functions: delete copy + non-default dtor = no move (intentional for RAII)
   - '-cppcoreguidelines-special-member-functions'
   - '-hicpp-special-member-functions'
@@ -55,8 +57,10 @@ Checks:
   - '-altera-*'
   - '-fuchsia-*'
   - '-android-*'
-  # Header guard: standard include guards (AW_<PROJECT>_<PATH>_HPP)
-  - '-llvm-header-guard'
+  # Pragma once: we use standard include guards, not pragma once
+  - '-llvm-pragma-once'
+  # Header guard: enforce standard include guards (AW_<PROJECT>_<PATH>_HPP)
+  - 'llvm-header-guard'
   # Non-private member variables: detail structs have public fields by design
   - '-misc-non-private-member-variables-in-classes'
   # Const-correctness: false positives on lock_guard / scoped_lock (can't be const)

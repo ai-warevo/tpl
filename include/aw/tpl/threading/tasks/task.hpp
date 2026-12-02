@@ -137,9 +137,7 @@ public:
      * @brief Extracts the internal shared state (detail access for combinators).
      * @return The shared state, or null if the task is default-constructed/moved-from.
      */
-    [[nodiscard]] std::shared_ptr<detail::TaskStateBase> get_internal_state() const noexcept {
-        return state_;
-    }
+    [[nodiscard]] std::shared_ptr<detail::TaskStateBase> get_internal_state() const noexcept { return state_; }
 
 private:
     template <typename>
@@ -165,4 +163,4 @@ Task<T> Promise<T>::get_return_object() noexcept {
 
 } // namespace aw::tpl::threading::tasks
 
-#endif  // AW_TPL_THREADING_TASKS_TASK_HPP
+#endif // AW_TPL_THREADING_TASKS_TASK_HPP

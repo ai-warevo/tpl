@@ -12,4 +12,4 @@ class Task;
 
 } // namespace aw::tpl::threading::tasks
 
-#endif  // AW_TPL_THREADING_TASKS_TASK_FWD_HPP
+#endif // AW_TPL_THREADING_TASKS_TASK_FWD_HPP

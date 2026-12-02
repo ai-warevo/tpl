@@ -95,7 +95,7 @@ ThreadPool::~ThreadPool() {
 void ThreadPool::shutdown() noexcept {
     // Step 1: stop and join the timer thread first (no new timer is consumed after this point).
     {
-        std::lock_guard lock(timer_mtx_);
+        std::scoped_lock lock(timer_mtx_);
         timer_thread_.request_stop();
     }
     timer_cv_.notify_all();
@@ -114,7 +114,7 @@ void ThreadPool::shutdown() noexcept {
 
     // Step 3: stop and join the workers; they keep draining the queue until it is empty.
     {
-        std::lock_guard lock(queue_mtx_);
+        std::scoped_lock lock(queue_mtx_);
         std::ranges::for_each(workers_, &std::jthread::request_stop);
     }
     queue_cv_.notify_all();
@@ -129,7 +129,7 @@ std::size_t ThreadPool::thread_count() const noexcept {
 
 void ThreadPool::schedule(std::coroutine_handle<> h) {
     {
-        std::lock_guard lock(queue_mtx_);
+        std::scoped_lock lock(queue_mtx_);
         // Shutdown path only: once the workers were asked to stop nobody will drain the queue
         // any more, so the handle must run on the calling thread to avoid being stranded.
         if (workers_.empty() || !workers_.front().get_stop_token().stop_requested()) {
@@ -151,7 +151,7 @@ void ThreadPool::schedule_after(std::coroutine_handle<> h, std::chrono::millisec
 
     auto wake_time = std::chrono::steady_clock::now() + duration;
     {
-        std::lock_guard lock(timer_mtx_);
+        std::scoped_lock lock(timer_mtx_);
         // The check and the push share one lock so no entry can be added after the final flush
         // performed by the destructor.
         if (!timer_thread_.get_stop_token().stop_requested()) {

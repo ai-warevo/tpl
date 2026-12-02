@@ -406,9 +406,9 @@ TEST_CASE("CancellationToken::none registered_callback_count is zero", "[cancell
 TEST_CASE("CancellationToken throw_if_cancellation_requested with active token", "[cancellation]") {
     CancellationTokenSource cts;
     auto token = cts.token();
-    
+
     REQUIRE_NOTHROW(token.throw_if_cancellation_requested());
-    
+
     cts.cancel();
     REQUIRE_THROWS_AS(token.throw_if_cancellation_requested(), OperationCanceledException);
 }
@@ -429,12 +429,12 @@ TEST_CASE("CancellationTokenSource multiple tokens share state", "[cancellation]
     CancellationTokenSource cts;
     auto token1 = cts.token();
     auto token2 = cts.token();
-    
+
     REQUIRE_FALSE(token1.is_cancellation_requested());
     REQUIRE_FALSE(token2.is_cancellation_requested());
-    
+
     cts.cancel();
-    
+
     REQUIRE(token1.is_cancellation_requested());
     REQUIRE(token2.is_cancellation_requested());
 }

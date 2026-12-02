@@ -18,4 +18,4 @@ void spawn_when_any_watcher(CompletionAwaiter completion, std::size_t index, std
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_WHEN_ANY_WATCHER_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_WHEN_ANY_WATCHER_HPP

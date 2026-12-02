@@ -49,4 +49,4 @@ struct CancellationState {
 
 } // namespace aw::tpl::threading::detail
 
-#endif  // AW_TPL_THREADING_DETAIL_CANCELLATION_STATE_HPP
+#endif // AW_TPL_THREADING_DETAIL_CANCELLATION_STATE_HPP

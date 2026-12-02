@@ -298,9 +298,7 @@ TEST_CASE("schedule_on_pool targets the given pool", "[thread_pool][affinity]") 
 
 TEST_CASE("ThreadPool with explicit thread count construction", "[thread_pool]") {
     ThreadPool pool(4);
-    auto task = []() -> Task<int> {
-        co_return 42;
-    };
+    auto task = []() -> Task<int> { co_return 42; };
     REQUIRE(task().result() == 42);
 }
 

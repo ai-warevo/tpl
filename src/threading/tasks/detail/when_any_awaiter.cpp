@@ -6,8 +6,8 @@ bool WhenAnyAwaiter::await_ready() const noexcept {
     return state->completed.load(std::memory_order_acquire);
 }
 
-std::coroutine_handle<> WhenAnyAwaiter::await_suspend(std::coroutine_handle<> h) {
-    std::lock_guard lock(state->mtx);
+std::coroutine_handle<> WhenAnyAwaiter::await_suspend(std::coroutine_handle<> h) const {
+    std::scoped_lock lock(state->mtx);
     // Reading winner_index later is race free: it is written before completed is set (see try_complete).
     if (state->completed.load(std::memory_order_acquire)) {
         return h;

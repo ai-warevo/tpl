@@ -9,7 +9,7 @@ namespace aw::tpl::threading::detail {
 void CancellationState::cancel() {
     std::vector<std::pair<std::uint64_t, CallbackFunction<void()>>> to_run;
     {
-        std::lock_guard lock(mtx);
+        std::scoped_lock lock(mtx);
         if (canceled.exchange(true, std::memory_order_acq_rel)) {
             return;
         }
@@ -36,7 +36,7 @@ std::uint64_t CancellationState::register_callback(CallbackFunction<void()> cb) 
     std::uint64_t id = 0;
     CallbackFunction<void()> immediate_cb;
     {
-        std::lock_guard lock(mtx);
+        std::scoped_lock lock(mtx);
         if (canceled.load(std::memory_order_acquire)) {
             immediate_cb = std::move(cb);
         } else {
@@ -53,7 +53,7 @@ std::uint64_t CancellationState::register_callback(CallbackFunction<void()> cb) 
 
 bool CancellationState::unregister_callback(std::uint64_t id) {
     if (id == 0) return false;
-    std::lock_guard lock(mtx);
+    std::scoped_lock lock(mtx);
     if (auto it = std::ranges::find_if(callbacks, [id](const auto& e) { return e.first == id; });
         it != callbacks.end()) {
         callbacks.erase(it);
@@ -63,7 +63,7 @@ bool CancellationState::unregister_callback(std::uint64_t id) {
 }
 
 std::size_t CancellationState::callback_count() {
-    std::lock_guard lock(mtx);
+    std::scoped_lock lock(mtx);
     return callbacks.size();
 }
 

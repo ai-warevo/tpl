@@ -23,7 +23,7 @@ bool TaskStateBase::is_ready() const {
 }
 
 bool TaskStateBase::try_attach_continuation(std::coroutine_handle<> awaiting) {
-    std::lock_guard lock(mtx);
+    std::scoped_lock lock(mtx);
     if (ready.load(std::memory_order_relaxed)) {
         return false;
     }
@@ -32,7 +32,7 @@ bool TaskStateBase::try_attach_continuation(std::coroutine_handle<> awaiting) {
 }
 
 bool TaskStateBase::try_attach_completion_callback(aw::tpl::threading::detail::CallbackFunction<void()> callback) {
-    std::lock_guard lock(mtx);
+    std::scoped_lock lock(mtx);
     if (ready.load(std::memory_order_relaxed)) {
         return false;
     }
@@ -51,7 +51,7 @@ std::coroutine_handle<> TaskStateBase::finish() {
     std::vector<std::coroutine_handle<>> to_resume;
     std::vector<aw::tpl::threading::detail::CallbackFunction<void()>> callbacks_to_run;
     {
-        std::lock_guard lock(mtx);
+        std::scoped_lock lock(mtx);
         ready.store(true, std::memory_order_release);
         to_resume = std::move(continuations);
         continuations.clear();

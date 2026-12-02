@@ -62,4 +62,4 @@ void co_spawn(TaskGroup& group, Task<T> task, ErrorHandler on_error = {}) {
 
 } // namespace aw::tpl::threading::tasks
 
-#endif  // AW_TPL_THREADING_TASKS_SPAWN_HPP
+#endif // AW_TPL_THREADING_TASKS_SPAWN_HPP

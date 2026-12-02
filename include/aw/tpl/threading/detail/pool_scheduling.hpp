@@ -61,4 +61,4 @@ void schedule_after_on_pool(ThreadPool* pool, std::coroutine_handle<> h, std::ch
 
 } // namespace aw::tpl::threading::detail
 
-#endif  // AW_TPL_THREADING_DETAIL_POOL_SCHEDULING_HPP
+#endif // AW_TPL_THREADING_DETAIL_POOL_SCHEDULING_HPP

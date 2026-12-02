@@ -142,4 +142,4 @@ private:
 
 } // namespace aw::tpl::threading
 
-#endif  // AW_TPL_THREADING_THREAD_POOL_HPP
+#endif // AW_TPL_THREADING_THREAD_POOL_HPP

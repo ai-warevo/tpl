@@ -14,9 +14,7 @@ public:
     task_stateless_exception()
         : message_("Task has no shared state (default-constructed or moved-from).") {}
 
-    [[nodiscard]] const char* what() const noexcept override {
-        return message_.c_str();
-    }
+    [[nodiscard]] const char* what() const noexcept override { return message_.c_str(); }
 
 private:
     std::string message_;
@@ -24,4 +22,4 @@ private:
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_TASK_STATELESS_EXCEPTION_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_TASK_STATELESS_EXCEPTION_HPP

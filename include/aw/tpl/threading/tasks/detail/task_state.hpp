@@ -29,7 +29,7 @@ struct TaskState<void> : TaskStateBase {};
 template <typename T>
 struct TaskState : TaskState<void> {
     std::optional<T> value;
-    bool value_taken = false;  // Protected by TaskStateBase::mtx (acquired in try_take).
+    bool value_taken = false; // Protected by TaskStateBase::mtx (acquired in try_take).
 
     /**
      * @brief One-shot claim used when a move-only result is extracted.
@@ -47,4 +47,4 @@ struct TaskState : TaskState<void> {
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_TASK_STATE_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_TASK_STATE_HPP

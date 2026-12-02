@@ -27,4 +27,4 @@
 #include <aw/tpl/threading/tasks/when_all.hpp>
 #include <aw/tpl/threading/tasks/when_any.hpp>
 
-#endif  // AW_TPL_TPL_HPP
+#endif // AW_TPL_TPL_HPP

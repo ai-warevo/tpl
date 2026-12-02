@@ -104,4 +104,4 @@ auto when_all(Task<Ts>... tasks) {
 
 } // namespace aw::tpl::threading::tasks
 
-#endif  // AW_TPL_THREADING_TASKS_WHEN_ALL_HPP
+#endif // AW_TPL_THREADING_TASKS_WHEN_ALL_HPP

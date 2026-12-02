@@ -89,8 +89,14 @@ lint:
 	if [ -n "$(CPP_FILES)" ]; then \
 		$(CLANG_FORMAT) --dry-run --Werror $(CPP_FILES); \
 	fi; \
-	if [ -n "$(CPP_SOURCE_FILES)" ]; then \
-		$(CLANG_TIDY) -p build/$(LINT_PRESET) $(CLANG_TIDY_WARNINGS_AS_ERRORS) $(CPP_SOURCE_FILES); \
+	LINT_SOURCES=$$(for file in $(CPP_SOURCE_FILES); do \
+		if [ "$${file#tests/}" != "$$file" ] && ! grep -Fq "/$$file" "build/$(LINT_PRESET)/compile_commands.json"; then \
+			continue; \
+		fi; \
+		printf '%s\n' "$$file"; \
+	done); \
+	if [ -n "$$LINT_SOURCES" ]; then \
+		$(CLANG_TIDY) -p build/$(LINT_PRESET) $(CLANG_TIDY_WARNINGS_AS_ERRORS) $$LINT_SOURCES; \
 	else \
 		echo "OK (no source files to lint)"; \
 	fi

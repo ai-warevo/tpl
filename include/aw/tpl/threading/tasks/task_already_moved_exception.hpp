@@ -36,4 +36,4 @@ private:
 
 } // namespace aw::tpl::threading::tasks
 
-#endif  // AW_TPL_THREADING_TASKS_TASK_ALREADY_MOVED_EXCEPTION_HPP
+#endif // AW_TPL_THREADING_TASKS_TASK_ALREADY_MOVED_EXCEPTION_HPP

@@ -23,4 +23,4 @@ struct Promise<void> : PromiseBase<void> {
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_PROMISE_VOID_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_PROMISE_VOID_HPP

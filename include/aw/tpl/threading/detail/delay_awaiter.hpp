@@ -20,4 +20,4 @@ struct DelayAwaiter {
 
 } // namespace aw::tpl::threading::detail
 
-#endif  // AW_TPL_THREADING_DETAIL_DELAY_AWAITER_HPP
+#endif // AW_TPL_THREADING_DETAIL_DELAY_AWAITER_HPP

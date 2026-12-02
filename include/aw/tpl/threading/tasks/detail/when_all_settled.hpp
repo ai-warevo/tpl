@@ -26,4 +26,4 @@ struct is_truly_copyable<WhenAllSettled<T>> : std::bool_constant<is_truly_copyab
 
 } // namespace aw::tpl::threading::tasks::detail
 
-#endif  // AW_TPL_THREADING_TASKS_DETAIL_WHEN_ALL_SETTLED_HPP
+#endif // AW_TPL_THREADING_TASKS_DETAIL_WHEN_ALL_SETTLED_HPP

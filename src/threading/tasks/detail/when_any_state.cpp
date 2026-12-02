@@ -11,7 +11,7 @@ bool WhenAnyState::try_complete(std::size_t index) {
     std::coroutine_handle<> h = nullptr;
     bool won = false;
     {
-        std::lock_guard lock(mtx);
+        std::scoped_lock lock(mtx);
         if (!completed.load(std::memory_order_relaxed)) {
             winner_index = index;
             completed.store(true, std::memory_order_release);
