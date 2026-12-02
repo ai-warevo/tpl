@@ -33,7 +33,7 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 
 - fixes
 - fixes
-- suppress nodiscard warning on std::current_exception() for clang22 libc++
+- suppress nodiscard warning on std::current_exception() for clang-22 libc++
 
 ## [4.2.6] - 2026-11-30
 

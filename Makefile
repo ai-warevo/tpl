@@ -3,7 +3,7 @@ PRESET  ?= gcc-15-debug
 
 # ── Format & Lint ──
 CLANG_FORMAT ?= clang-format-22
-LINT_PRESET  ?= clang22-libcxx-debug
+LINT_PRESET  ?= clang-22-libcxx-debug
 CLANG_TIDY   ?= clang-tidy-22
 CLANG_TIDY_WARNINGS_AS_ERRORS ?= --warnings-as-errors='*'
 
@@ -56,8 +56,8 @@ help:
 	@echo ""
 	@echo "Presets:"
 	@echo "  gcc-15-debug | gcc-15-coverage | gcc-15-release | gcc-15-asan | gcc-15-tsan"
-	@echo "  clang22-libcxx-debug | clang22-libcxx-release"
-	@echo "  clang22-libstdcxx-debug | clang22-libstdcxx-release"
+	@echo "  clang-22-libcxx-debug | clang-22-libcxx-release"
+	@echo "  clang-22-libstdcxx-debug | clang-22-libstdcxx-release"
 	@echo "  msvc-debug | msvc-release"
 	@echo ""
 	@echo "Examples:"
