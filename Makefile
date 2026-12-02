@@ -120,7 +120,7 @@ update-deps:
 
 build: deps
 	cmake --preset $(PRESET)
-	cmake --build --preset $(PRESET) --parallel
+	cmake --build --preset $(PRESET) --config $(BUILD_TYPE) --parallel
 	cmake --install build/$(PRESET) --config $(CMAKE_INSTALL_CONFIG)
 
 test:
