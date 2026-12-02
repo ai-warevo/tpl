@@ -9,7 +9,7 @@ class AwTplConan(ConanFile):
 
     def set_version(self):
         self.version = load(self, os.path.join(self.recipe_folder, "VERSION")).strip()
-    
+
     description = "C++23 coroutine scheduling and task library"
     license = "MIT"
     settings = "os", "compiler", "build_type", "arch"
@@ -21,8 +21,8 @@ class AwTplConan(ConanFile):
         if self.settings.os == "Windows":
             del self.options.fPIC
 
-    def build_requirements(self):
-        self.test_requires("catch2/[>=3.0]")
+    def requirements(self):
+        self.requires("catch2/[>=3.0]")
 
     def generate(self):
         tc = CMakeToolchain(self)
