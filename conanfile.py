@@ -1,4 +1,5 @@
 from conan import ConanFile
+from conan.errors import ConanException
 from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps
 from conan.tools.files import copy, load
 import os
@@ -13,13 +14,27 @@ class AwTplConan(ConanFile):
     description = "C++23 coroutine scheduling and task library"
     license = "MIT"
     settings = "os", "compiler", "build_type", "arch"
-    options = {"shared": [True, False], "fPIC": [True, False]}
-    default_options = {"shared": False, "fPIC": True}
+    options = {"shared": [True, False], "fPIC": [True, False], "sanitizer": ["none", "address", "thread"]}
+    default_options = {"shared": False, "fPIC": True, "sanitizer": "none"}
     exports_sources = "CMakeLists.txt", "VERSION", "include/*", "src/*", "tests/*"
 
     def config_options(self):
         if self.settings.os == "Windows":
             del self.options.fPIC
+
+    def configure(self):
+        # Built with the sanitizer the consumer's preset names, so ThreadSanitizer and AddressSanitizer see inside
+        # this library when a downstream sanitizer build links it: a release store in uninstrumented code is
+        # invisible to TSan, and every cross-thread reader of a Task or a drained bus is then reported as a race.
+        # An option, not a conf, because options are part of the package id: the instrumented binary is a distinct
+        # package and never shadows the plain one. MSVC has no equivalent flags, so the option stays none there.
+        flags = {"address": ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"],
+                 "thread": ["-fsanitize=thread", "-fno-omit-frame-pointer"]}.get(str(self.options.sanitizer))
+        if flags:
+            if str(self.settings.compiler) not in ("gcc", "clang"):
+                raise ConanException("sanitizer is supported on gcc and clang only")
+            self.conf.append("tools.build:cxxflags", flags)
+            self.conf.append("tools.build:cflags", flags)
 
     def requirements(self):
         self.requires("catch2/[>=3.0]")
