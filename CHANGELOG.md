@@ -14,6 +14,10 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 
 ## [Unreleased]
 
+### Fixed
+
+- `Task::result()` on a task that completes while the caller is blocked: the result is now ordered after the completing thread's store by a mutex edge, not the semaphore alone. ThreadSanitizer does not model a libstdc++ futex wake, so every such read was reported as a data race on a correct program
+
 ### Added
 
 - Comprehensive test coverage for edge cases: Task stateless exceptions, CancellationToken operations, exception messages, and move-only result handling

@@ -22,12 +22,13 @@ namespace aw::tpl::threading::tasks::detail {
  * @brief Shared synchronization state between a running coroutine and its @c Task handle(s).
  */
 struct TaskStateBase {
-    std::mutex mtx;
+    mutable std::mutex mtx; // mutable: is_ready() is const and locks it
     /**
-     * @brief Completion flag. Atomic so awaiters can poll it without acquiring @c mtx
-     *        (a false is always safe: they fall back to the locked suspend path).
-     *        Writers publish it with release inside @c finish() so that an acquire load
-     *        that observes true also observes @c exception and (in derived states) @c value.
+     * @brief Completion flag, written with release inside @c finish() under @c mtx and read under @c mtx too.
+     *        The mutex, not the atomic's ordering, is what makes a `true` safe to act on: libstdc++'s
+     *        out-of-line std::atomic::load is uninstrumented code, which ThreadSanitizer treats as relaxed, so a
+     *        reader that trusted the acquire alone raced the completing thread's store of the value. Atomic so the
+     *        store stays a single well-defined write.
      */
     std::atomic<bool> ready{false};
     std::vector<std::coroutine_handle<>> continuations;

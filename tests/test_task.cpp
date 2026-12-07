@@ -47,6 +47,23 @@ TEST_CASE("Task default construction and already-completed fast paths", "[task]"
     REQUIRE(consumer(t).result() == 77);
 }
 
+/* The other half of result(): a wait that really blocks, released by the completing thread. The value is written
+   on that thread and copied out on this one, so the hand-off needs a happens-before edge ThreadSanitizer can see
+   — the mutex acquired after the semaphore, not the semaphore alone (libstdc++ backs it with a futex TSan does
+   not model). Without it, TSan reports a race here on a correct program. */
+TEST_CASE("Task::result on a task that completes while blocked orders the result after the completion",
+          "[task][result][blocking]") {
+    auto slow = []() -> Task<std::string> {
+        co_await async_sleep(20ms);
+        co_return std::string{"released"};
+    };
+    for (int i = 0; i < 50; ++i) {
+        auto t = slow();
+        REQUIRE_FALSE(t.await_ready());
+        REQUIRE(t.result() == "released");
+    }
+}
+
 TEST_CASE("Task supports move-only return types like std::unique_ptr", "[task][move]") {
     auto make_ptr = []() -> Task<std::unique_ptr<int>> {
         co_await async_sleep(15ms);

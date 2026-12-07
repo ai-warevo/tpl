@@ -19,6 +19,12 @@ TaskStateBase::~TaskStateBase() {
 }
 
 bool TaskStateBase::is_ready() const {
+    /* Through the mutex, not an acquire load: finish() stores `ready` and the value under it, and a mutex is the
+       one happens-before edge ThreadSanitizer reliably sees. libstdc++'s out-of-line std::atomic::load is in the
+       uninstrumented runtime — a bare `mov` to TSan — so an acquire load here read as relaxed and every result
+       taken on the ready path (await_ready's fast path, when_any, completion callbacks) was reported as a race
+       against the completing thread's store, on a correct program. The uncontended lock is one compare-and-swap. */
+    std::scoped_lock lock{mtx};
     return ready.load(std::memory_order_acquire);
 }
 
