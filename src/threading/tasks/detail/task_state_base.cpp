@@ -95,6 +95,13 @@ void TaskStateBase::wait_blocking() {
         }
         done_sem.acquire();
         done_sem.release();
+        /* And the mutex, for the same reason is_ready() takes it: the semaphore is a futex on libstdc++, and
+           ThreadSanitizer does not model its wake as a happens-before edge. Without this lock a caller that
+           blocked here returned unordered against the completing thread — and the coroutine it was waiting for
+           could still be running a later step (a retry, a push into a worker the caller is already destroying).
+           finish() stored `ready` and the value under this mutex, so one acquire orders the waiter after them.
+           The fast path above needs nothing: is_ready() already holds the edge. */
+        std::scoped_lock lock{mtx};
     }
 }
 
