@@ -29,6 +29,12 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 - Comprehensive test coverage for edge cases: Task stateless exceptions, CancellationToken operations, exception messages, and move-only result handling
 - Tests for TaskGroup, ThreadPool, when_any/when_all with heterogeneous types, and co_spawn edge cases
 
+## [4.2.15] - 2026-12-07
+
+### Fixed
+
+- [e0f97f6](https://github.com/ai-warevo/tpl/commit/e0f97f6ab9a16799987958e8fb8a5de78b1b89ee) wait_blocking() takes the state mutex after the semaphore, so a blocked result() is ordered after completion
+
 ## [4.2.14] - 2026-12-07
 
 ### Fixed
