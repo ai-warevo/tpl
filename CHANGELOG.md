@@ -1,3 +1,5 @@
+<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY. Updated by the GitHub Actions release pipeline. -->
+
 # Changelog
 
 All notable changes to `aw::tpl` are documented in this file.
@@ -44,8 +46,6 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 ### Fixed
 
 - fixes
-- fixes
-- fixes
 
 ## [4.2.11] - 2026-12-02
 
@@ -58,22 +58,11 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 ### Fixed
 
 - fixes
-- fixes
-- fixes
-- fixes
-- fixes
-- fixes
-- fixes
-- fixes
 
 ## [4.2.9] - 2026-12-02
 
 ### Fixed
 
-- fixes
-- fixes
-- fixes
-- fixes
 - fixes
 
 ## [4.2.8] - 2026-11-30
@@ -81,30 +70,17 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 ### Fixed
 
 - fixes
-- fixes
-- fixes
 
 ## [4.2.7] - 2026-11-30
 
 ### Fixed
 
-- fixes
-- fixes
 - suppress nodiscard warning on std::current_exception() for clang-22 libc++
 
 ## [4.2.6] - 2026-11-30
 
 ### Fixed
 
-- fixes
-- fixes
-- fixes
-- fixes
-- fixes
-- fixes
-- fixes
-- fixes
-- warn
 - suppress unused parameter warning in test helper
 - remove sleep_for-based test from test_spawn (non-deterministic)
 - resolve clang nodiscard warnings in tests
@@ -142,7 +118,6 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 ### Changed
 
 - use shared template_cpp CMake helpers for project setup and testing
-- clang-tidy
 - clang-tidy
 - Merge branch 'main' of github.com:ai-warevo/tpl
 - cmake
@@ -236,7 +211,6 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 
 ### Fixed
 
-- scripts
 - scripts
 - use inline CMake commands for Windows/MSVC jobs
 
