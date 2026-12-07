@@ -16,19 +16,6 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 
 ## [Unreleased]
 
-### Fixed
-
-- `Task::result()` / `wait_blocking()`: a caller that blocked for the result now takes the state mutex after the semaphore wake. The wake is a libstdc++ futex ThreadSanitizer cannot model, so the caller returned unordered against the completing coroutine — which could still be running a later step (a retry pushing into a worker the caller was already destroying). Same edge, same reason, as the `is_ready()` fix in 4.2.14
-
-### Fixed
-
-- `Task::result()` on a task that completes while the caller is blocked: the result is now ordered after the completing thread's store by a mutex edge, not the semaphore alone. ThreadSanitizer does not model a libstdc++ futex wake, so every such read was reported as a data race on a correct program
-
-### Added
-
-- Comprehensive test coverage for edge cases: Task stateless exceptions, CancellationToken operations, exception messages, and move-only result handling
-- Tests for TaskGroup, ThreadPool, when_any/when_all with heterogeneous types, and co_spawn edge cases
-
 ## [4.2.15] - 2026-12-07
 
 ### Fixed
