@@ -23,6 +23,12 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 - Comprehensive test coverage for edge cases: Task stateless exceptions, CancellationToken operations, exception messages, and move-only result handling
 - Tests for TaskGroup, ThreadPool, when_any/when_all with heterogeneous types, and co_spawn edge cases
 
+## [4.2.14] - 2026-12-07
+
+### Fixed
+
+- [9b8793e](https://github.com/ai-warevo/tpl/commit/9b8793e53bc5b4931c5c4adad01b55aaee8bc085) is_ready() reads the completion flag under the mutex, so the result hand-off is a TSan-visible edge
+
 ## [4.2.13] - 2026-12-06
 
 ### Changed
