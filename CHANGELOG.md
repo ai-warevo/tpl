@@ -20,6 +20,12 @@ Maintainer notes (see AGENTS.md, "Changelog & releases"):
 
 - `when_any`: the awaiting coroutine's ready check reads the completion flag under the state mutex, so the winner index read on that path is a TSan-visible edge instead of a reported race on a correct program
 
+## [4.2.16] - 2026-12-13
+
+### Fixed
+
+- [3be2bc3](https://github.com/ai-warevo/tpl/commit/3be2bc3ecc6a985ba5f0757010b6fd289652d843) when_any's ready check reads the completion flag under the mutex, so the winner index is a TSan-visible edge
+
 ## [4.2.15] - 2026-12-07
 
 ### Fixed
