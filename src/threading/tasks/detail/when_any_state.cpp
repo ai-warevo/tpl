@@ -6,8 +6,8 @@ namespace aw::tpl::threading::tasks::detail {
 
 bool WhenAnyState::try_complete(std::size_t index) {
     // The winner index is written BEFORE `completed` is published (release). Readers observe
-    // `completed` with acquire (await_ready) or under `mtx` (await_suspend), so they always see
-    // the matching index. Claiming the win under the lock makes the claim and the waiter lookup atomic.
+    // `completed` under `mtx` (await_ready and await_suspend alike), so they always see the
+    // matching index. Claiming the win under the lock makes the claim and the waiter lookup atomic.
     std::coroutine_handle<> h = nullptr;
     bool won = false;
     {
